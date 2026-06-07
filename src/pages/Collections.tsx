@@ -4,6 +4,13 @@ import { ProductCard } from "@/components/ProductCard";
 import { Search } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { motion } from "framer-motion";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 
 const CATEGORIES = ["All", "Rings", "Necklaces", "Earrings", "Bracelets", "Sets"];
 
@@ -11,6 +18,7 @@ export default function Collections() {
   const [activeCategory, setActiveCategory] = useState("All");
   const [searchQuery, setSearchQuery] = useState("");
   const [isNewArrivals, setIsNewArrivals] = useState(false);
+  const [priceRange, setPriceRange] = useState("All");
 
   const [currentPage, setCurrentPage] = useState(1);
   const itemsPerPage = 15;
@@ -33,7 +41,7 @@ export default function Collections() {
   // Reset page when filters change
   useEffect(() => {
     setCurrentPage(1);
-  }, [activeCategory, searchQuery]);
+  }, [activeCategory, searchQuery, priceRange]);
 
   const { data: searchResults, isLoading } = useProducts({
     category: activeCategory !== "All" ? activeCategory : undefined,
@@ -46,10 +54,21 @@ export default function Collections() {
     ? searchResults?.slice(0, 12)
     : searchResults;
 
+  // Apply Price Filter
+  const finalResults = displayResults?.filter(product => {
+    if (priceRange === "All") return true;
+    const price = product.discount_price ?? product.price;
+    if (priceRange === "0-50") return price >= 0 && price <= 50;
+    if (priceRange === "50-100") return price > 50 && price <= 100;
+    if (priceRange === "100-300") return price > 100 && price <= 300;
+    if (priceRange === "300+") return price > 300;
+    return true;
+  });
+
   // Pagination logic
-  const totalItems = displayResults?.length || 0;
+  const totalItems = finalResults?.length || 0;
   const totalPages = Math.ceil(totalItems / itemsPerPage);
-  const paginatedResults = displayResults?.slice(
+  const paginatedResults = finalResults?.slice(
     (currentPage - 1) * itemsPerPage,
     currentPage * itemsPerPage
   );
@@ -93,15 +112,30 @@ export default function Collections() {
           ))}
         </div>
 
-        <div className="relative w-full md:w-72">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-          <Input
-            type="text"
-            placeholder="Search pieces..."
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full bg-[#111111] border-white/10 pl-10 focus-visible:ring-[#D4AF37]/50 placeholder:text-muted-foreground/50 rounded-full h-10"
-          />
+        <div className="flex flex-col sm:flex-row gap-4 w-full md:w-auto">
+          <Select value={priceRange} onValueChange={setPriceRange}>
+            <SelectTrigger className="w-full sm:w-[180px] bg-[#111111] border-white/10 rounded-full h-10 px-4 text-sm focus:ring-[#D4AF37]/50 text-muted-foreground">
+              <SelectValue placeholder="All Prices" />
+            </SelectTrigger>
+            <SelectContent className="bg-[#111111] border-white/10 text-muted-foreground">
+              <SelectItem value="All" className="focus:bg-[#D4AF37]/20 focus:text-[#D4AF37] cursor-pointer">All Prices</SelectItem>
+              <SelectItem value="0-50" className="focus:bg-[#D4AF37]/20 focus:text-[#D4AF37] cursor-pointer">₹0 - ₹50</SelectItem>
+              <SelectItem value="50-100" className="focus:bg-[#D4AF37]/20 focus:text-[#D4AF37] cursor-pointer">₹50 - ₹100</SelectItem>
+              <SelectItem value="100-300" className="focus:bg-[#D4AF37]/20 focus:text-[#D4AF37] cursor-pointer">₹100 - ₹300</SelectItem>
+              <SelectItem value="300+" className="focus:bg-[#D4AF37]/20 focus:text-[#D4AF37] cursor-pointer">Over ₹300</SelectItem>
+            </SelectContent>
+          </Select>
+
+          <div className="relative w-full md:w-64">
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+            <Input
+              type="text"
+              placeholder="Search pieces..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="w-full bg-[#111111] border-white/10 pl-10 focus-visible:ring-[#D4AF37]/50 placeholder:text-muted-foreground/50 rounded-full h-10"
+            />
+          </div>
         </div>
       </div>
 

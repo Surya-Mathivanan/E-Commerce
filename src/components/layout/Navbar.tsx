@@ -70,13 +70,13 @@ export function Navbar() {
         </div>
 
         {/* Logo */}
-        <div className="flex-1 flex justify-center">
+        <div className="flex-1 flex justify-center shrink-0">
           <Link href="/">
             <div className="cursor-pointer group flex flex-col items-center">
-              <h1 className="text-xl md:text-2xl font-serif tracking-widest uppercase bg-gradient-to-br from-[#D4AF37] via-[#F5E27A] to-[#D4AF37] text-transparent bg-clip-text">
+              <h1 className="text-base sm:text-xl md:text-2xl font-serif tracking-widest uppercase bg-gradient-to-br from-[#D4AF37] via-[#F5E27A] to-[#D4AF37] text-transparent bg-clip-text whitespace-nowrap">
                 House of Prime
               </h1>
-              <span className="text-[10px] md:text-xs tracking-[0.3em] text-muted-foreground group-hover:text-primary/70 transition-colors uppercase">
+              <span className="text-[8px] sm:text-[10px] md:text-xs tracking-[0.3em] text-muted-foreground group-hover:text-primary/70 transition-colors uppercase whitespace-nowrap">
                 Jewels
               </span>
             </div>

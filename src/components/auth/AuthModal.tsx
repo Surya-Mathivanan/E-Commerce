@@ -130,8 +130,9 @@ export function AuthModal() {
               {/* Header */}
               <div className="relative p-8 pb-0">
                 <button
-                  onClick={handleClose}
-                  className="absolute top-4 right-4 text-muted-foreground hover:text-foreground transition-colors"
+                  type="button"
+                  onClick={(e) => { e.stopPropagation(); handleClose(); }}
+                  className="absolute top-4 right-4 text-muted-foreground hover:text-foreground transition-colors z-[110]"
                   aria-label="Close"
                 >
                   <X className="w-5 h-5" />

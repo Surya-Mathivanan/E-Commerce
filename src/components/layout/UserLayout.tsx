@@ -27,8 +27,8 @@ export function UserLayout({ children }: { children: ReactNode }) {
 
       <footer className="bg-card border-t border-border/50 pt-16 pb-8">
         <div className="container mx-auto px-6">
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
-            <div className="md:col-span-1">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-x-4 gap-y-10 md:gap-12 mb-12">
+            <div className="col-span-2 md:col-span-1">
               <div className="mb-6 flex flex-col items-start">
                 <h2 className="text-xl font-serif tracking-widest uppercase bg-gradient-to-br from-[#D4AF37] via-[#F5E27A] to-[#D4AF37] text-transparent bg-clip-text">
                   House of Prime
@@ -42,7 +42,7 @@ export function UserLayout({ children }: { children: ReactNode }) {
               </p>
             </div>
             
-            <div>
+            <div className="col-span-1">
               <h3 className="text-sm font-semibold uppercase tracking-wider mb-6 text-foreground">Discover</h3>
               <ul className="space-y-4 text-sm text-muted-foreground">
                 <li><Link href="/collections?new=true"><span className="hover:text-primary transition-colors cursor-pointer">New Arrivals</span></Link></li>
@@ -52,7 +52,7 @@ export function UserLayout({ children }: { children: ReactNode }) {
               </ul>
             </div>
             
-            <div>
+            <div className="col-span-1">
               <h3 className="text-sm font-semibold uppercase tracking-wider mb-6 text-foreground">Services</h3>
               <ul className="space-y-4 text-sm text-muted-foreground">
                 <li><Link href="/bespoke"><span className="hover:text-primary transition-colors cursor-pointer">Bespoke Design</span></Link></li>
@@ -62,7 +62,7 @@ export function UserLayout({ children }: { children: ReactNode }) {
               </ul>
             </div>
             
-            <div>
+            <div className="col-span-2 md:col-span-1">
               <h3 className="text-sm font-semibold uppercase tracking-wider mb-6 text-foreground">The House</h3>
               <ul className="space-y-4 text-sm text-muted-foreground">
                 <li><Link href="/about"><span className="hover:text-primary transition-colors cursor-pointer">About Us</span></Link></li>
