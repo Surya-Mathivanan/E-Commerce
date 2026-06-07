@@ -8,7 +8,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { useAuthModal } from "@/context/AuthModalContext";
 import { ProductCard } from "@/components/ProductCard";
 import { Button } from "@/components/ui/button";
-import { Heart, ShoppingBag, Check, Plus, Minus } from "lucide-react";
+import { Heart, ShoppingBag, Check, Plus, Minus, Share2 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { useLocation } from "wouter";
 
@@ -191,14 +191,31 @@ export default function ProductDetail() {
                   Buy Now
                 </Button>
 
-                <Button
-                  variant="outline"
-                  onClick={handleWishlist}
-                  disabled={isToggling}
-                  className="sm:w-14 h-14 border-white/20 hover:bg-[#111111] hover:border-[#FF4FA3]/50 hover:text-[#FF4FA3] transition-colors"
-                >
-                  <Heart className="w-5 h-5" fill={isWishlisted ? "#FF4FA3" : "none"} stroke={isWishlisted ? "#FF4FA3" : "currentColor"} />
-                </Button>
+                <div className="flex gap-2">
+                  <Button
+                    variant="outline"
+                    onClick={handleWishlist}
+                    disabled={isToggling}
+                    className="flex-1 sm:flex-none sm:w-14 h-14 border-white/20 hover:bg-[#111111] hover:border-[#FF4FA3]/50 hover:text-[#FF4FA3] transition-colors"
+                  >
+                    <Heart className="w-5 h-5" fill={isWishlisted ? "#FF4FA3" : "none"} stroke={isWishlisted ? "#FF4FA3" : "currentColor"} />
+                  </Button>
+                  <Button
+                    variant="outline"
+                    onClick={async () => {
+                      try {
+                        await navigator.clipboard.writeText(window.location.href);
+                        toast({ title: "Link Copied", description: "Product URL copied to clipboard." });
+                      } catch (err) {
+                        toast({ title: "Error", description: "Failed to copy link.", variant: "destructive" });
+                      }
+                    }}
+                    className="flex-1 sm:flex-none sm:w-14 h-14 border-white/20 hover:bg-[#111111] hover:border-[#D4AF37]/50 hover:text-[#D4AF37] transition-colors"
+                    title="Share Product"
+                  >
+                    <Share2 className="w-5 h-5" />
+                  </Button>
+                </div>
               </div>
             </div>
 
